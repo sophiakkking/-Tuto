@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>途途 Tuto · 旅行计划本 — 计划 · 记录 · 结案</title>
+<link rel="icon" type="image/jpeg" href="assets/mascots/shiba.jpg">
+<link rel="stylesheet" href="styles.css">
+<script>(function(){var s=new URLSearchParams(location.search).get('sharecode');if(!s)return;document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('a[href]').forEach(function(a){var h=a.getAttribute('href')||'';if(!h||h[0]==='#'||/^(https?:|mailto:)/.test(h)||h.indexOf('sharecode=')>-1)return;a.setAttribute('href',h+(h.indexOf('?')<0?'?':'&')+'sharecode='+encodeURIComponent(s));});});})();</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo"><img id="logoMascot" alt="吉祥物"><div><b>途途 Tuto</b><span>旅行计划本</span></div></div>
+  <nav class="topnav" id="topnav">
+    <button data-view="home" class="on">🏠 首页</button>
+    <button data-view="trip">🗺 行程</button>
+    <button data-view="budget">💰 预算</button>
+    <button data-view="records">📷 记录</button>
+    <button data-view="report">🎓 结案</button>
+    <a href="prototype.html" target="_blank" class="prdlink">🖼 原型图</a>
+    <a href="prd.html" target="_blank" class="prdlink">📄 PRD</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ 首页：装饰工作台 ============ -->
+<section id="view-home" class="view on">
+  <div class="hero" id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="deco-layer" id="decoLayer"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="trip-chip" id="tripChip">🍁 北海道红叶之旅 · 10.24 – 10.31</div>
+        <h1>把散落的旅行计划，<br>变成一本会讲故事的<span id="heroAccentWord">结案册</span></h1>
+        <p class="hero-sub">导入已有计划 · 地点攻略与地图直达 · 预算默认人民币 · 行中随手记录 · 一键下载结案 PDF</p>
+        <div class="hero-btns">
+          <button class="btn big" data-goto="trip">🗺 查看行程</button>
+          <button class="btn big ghost" data-goto="report">🎓 生成结案 PDF</button>
+          <a class="btn big ghost" href="prototype.html" target="_blank">🖼 重绘版原型图</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="mascot-stage" id="mascotStage">
+          <div class="mood-fx" id="moodFx"></div>
+          <img id="mascotImg" alt="我的吉祥物">
+          <div class="tap-hint">👆 点我互动</div>
+          <div class="mood-badge" id="moodBadge">😊 开心</div>
+        </div>
+        <div class="bubble" id="bubble">嗨！我是<span class="bname"></span>，点我一下试试？</div>
+      </div>
+    </div>
+    <div class="quick-jump">
+      <button class="qj" data-goto="trip">🗺 看行程</button>
+      <button class="qj" data-goto="budget">💰 记预算</button>
+      <button class="qj" data-goto="records">📷 写记录</button>
+      <button class="qj" data-goto="report">🎓 下载结案 PDF</button>
+      <button class="qj hot" id="goDeco">🎨 换主题 / 换搭子 / 装饰</button>
+    </div>
+  </div>
+
+  <!-- 装饰面板 -->
+  <div class="deco-panel" id="decoPanel">
+    <div class="deco-title">🎨 自由装饰我的途途
+      <button class="btn small" id="randomOutfit" style="margin-left:10px;">🎲 随机换装（一键看效果）</button>
+      <span class="dim">（所有装饰自动保存，刷新后仍在）</span></div>
+    <div class="deco-grid">
+      <div class="deco-row">
+        <div class="deco-label">① 目的地主题 <i>出行地高清风景插画化</i></div>
+        <div class="scene-pick" id="scenePick"></div>
+      </div>
+      <div class="deco-row">
+        <div class="deco-label">② 我的旅行搭子 <i>12 只插画风小动物 · 不绑定国家 · 点击互动</i></div>
+        <div class="mascot-pick" id="mascotPick"></div>
+      </div>
+      <div class="deco-row">
+        <div class="deco-label">③ 此刻心情 <i>每种心情有专属台词与动画</i></div>
+        <div class="mood-pick" id="moodPick"></div>
+      </div>
+      <div class="deco-row">
+        <div class="deco-label">④ 贴纸装饰 <i>点击贴纸放到海报上，可拖拽摆放，长按拖动</i></div>
+        <div class="sticker-pick" id="stickerPick"></div>
+        <button class="btn small ghost" id="clearDeco">🧹 清空贴纸</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 产品能力速览 -->
+  <div class="feat-grid">
+    <div class="feat"><b>📥 计划导入</b><span>docx / pdf / xlsx / 截图 / 纯文本，AI 解析自动归位到各板块，人工校对后生成计划</span></div>
+    <div class="feat"><b>📍 地点直达</b><span>酒店 / 景点地址一键跳转地图导航；景点自带攻略摘要与贴士（附来源）</span></div>
+    <div class="feat"><b>💰 预算默认 CNY</b><span>输入金额未写单位默认人民币，外币自动按日汇率折算汇总</span></div>
+    <div class="feat"><b>📷 行中记录</b><span>每个地点独立的照片 + 手记窗口，离线可用，全部自动编入结案</span></div>
+    <div class="feat"><b>🎓 结案 PDF ≥90%</b><span>双通道渲染 + 自动重试，结案报告一键<b>直接下载</b>，生成成功率目标 90%</span></div>
+    <div class="feat"><b>🐼 自由装饰</b><span>目的地风景主题 × 12 只吉祥物 × 心情 × 贴纸，装饰完全属于你</span></div>
+  </div>
+</section>
+
+<!-- ============ 行程 ============ -->
+<section id="view-trip" class="view">
+  <div class="page-head"><h2>🗺 行程总览 · 北海道红叶之旅</h2><p>Day 切换 · 时间轴 · 地点间自动计算距离与交通 · 地址一键跳转地图</p></div>
+  <div class="day-tabs" id="dayTabs"></div>
+  <div class="trip-layout">
+    <div class="trip-map" id="tripMap">
+      <div class="map-tag" id="mapTag"></div>
+      <div class="map-pins" id="mapPins"></div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+</section>
+
+<!-- ============ 预算 ============ -->
+<section id="view-budget" class="view">
+  <div class="page-head"><h2>💰 预算看板</h2><p>所有金额默认以人民币（CNY）记录与汇总；输入时未写单位即视为人民币；外币按日汇率自动折算</p></div>
+  <div class="budget-layout">
+    <div class="budget-left">
+      <div class="card">
+        <div class="ring-wrap">
+          <div class="ring" id="budgetRing"><div class="ring-inner"><b id="ringPct">0%</b><span>已花 / 计划</span></div></div>
+          <div class="ring-side"><b class="big-num" id="sumSpent">¥0</b><span>已花费（人民币）</span><br><b class="big-num dim2" id="sumPlan">¥0</b><span>总计划（人民币）</span></div>
+        </div>
+        <div id="catBars"></div>
+      </div>
+    </div>
+    <div class="budget-right">
+      <div class="card">
+        <b>＋ 记一笔</b>
+        <div class="form-row"><input id="expName" placeholder="花在哪了？例：金森红砖仓库伴手礼"></div>
+        <div class="form-row">
+          <select id="expCat"><option>交通</option><option>住宿</option><option>餐饮</option><option>门票</option><option>购物</option><option>其他</option></select>
+          <select id="expCur"><option value="CNY">CNY ¥</option><option value="JPY">JPY ¥</option><option value="KRW">KRW ₩</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="EUR">EUR €</option></select>
+        </div>
+        <div class="form-row"><input id="expAmt" type="number" min="0" placeholder="金额，例如 480（未选币种时默认人民币）"></div>
+        <div class="hint" id="curHint">💡 币种默认 CNY · 未填写单位时一律按人民币记账</div>
+        <button class="btn" id="addExp">记入预算</button>
+      </div>
+      <div class="card"><b>明细</b><div id="expList"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 记录 ============ -->
+<section id="view-records" class="view">
+  <div class="page-head"><h2>📷 旅行记录</h2><p>每个地点都有独立的记录窗口：照片 + 手记 + 自动时间戳；这些记录会自动编入结案 PDF</p></div>
+  <div class="card record-add">
+    <b>✏️ 在地点留下记录</b>
+    <div class="form-row">
+      <select id="recSpot"></select>
+    </div>
+    <div class="form-row">
+      <input id="recText" placeholder="写点什么…（今天的风、排队的小汉堡、路上的猫）">
+    </div>
+    <div class="form-row">
+      <input type="file" id="recImg" accept="image/*">
+      <span class="dim">照片会自动压缩保存，将编入结案 PDF</span>
+    </div>
+    <div id="recPreview"></div>
+    <button class="btn" id="addRec">保存记录</button>
+  </div>
+  <div id="recGroups"></div>
+</section>
+
+<!-- ============ 结案 ============ -->
+<section id="view-report" class="view">
+  <div class="page-head"><h2>🎓 结案报告</h2><p>旅程结束，途途把你的计划、记录、预算复盘自动汇编成一份排版精美的 PDF，点击即可<b>直接下载</b></p></div>
+  <div class="report-summary">
+    <div class="stat"><b>8 天</b><span>旅程天数</span></div>
+    <div class="stat"><b>4 城</b><span>走过城市</span></div>
+    <div class="stat"><b>23 个</b><span>打卡地点</span></div>
+    <div class="stat"><b id="statSpend">¥0</b><span>总花费(人民币)</span></div>
+    <div class="stat"><b id="statRec">0 条</b><span>旅行记录</span></div>
+  </div>
+  <div class="card report-actions">
+    <div class="mascot-mini"><img id="reportMascot" alt="吉祥物"><div><b>旅程圆满结案 🎉</b><br><span class="dim" id="reportMascotSay"></span></div></div>
+    <div class="report-btns">
+      <button class="btn big" id="genPdf">⬇️ 生成并直接下载结案 PDF</button>
+      <span class="dim">A4 · 三页：封面 / 旅程流水 / 预算复盘与改进</span>
+    </div>
+    <div class="pdf-track" id="pdfTrack"></div>
+  </div>
+  <div class="report-tip card">
+    <b>📊 为什么成功率可以做到 90%？</b>
+    <ul>
+      <li><b>双通道渲染</b>：主通道 HTML→Canvas→PDF；失败自动切换备用通道（Canvas 手绘版式），绕开单一依赖。</li>
+      <li><b>自动重试</b>：单页渲染失败自动重试一次，素材过大自动降清晰度。</li>
+      <li><b>预检</b>：生成前预检查记录与图片可用性，坏图自动替换为占位插画，不让一张坏图毁掉整份报告。</li>
+      <li>下方实时展示本地生成成功率，目标 ≥ <b>90%</b>。</li>
+    </ul>
+  </div>
+  <!-- PDF 页面模板（隐藏，渲染用） -->
+  <div id="pdfPages" aria-hidden="true"></div>
+</section>
+
+</main>
+
+<footer class="foot">途途 Tuto · V1.0 · 计划 — 记录 — 结案 · <a href="prd.html" target="_blank">查看 PRD 文档与原型</a></footer>
+
+<div class="toast" id="toast"></div>
+
+<!-- 新手引导 -->
+<div class="guide-mask" id="guide">
+  <div class="guide-card">
+    <img src="assets/mascots/cow-cat.jpg" alt="奶牛猫">
+    <h3>欢迎来到途途 Tuto 🧳</h3>
+    <p><b>① 往下滑</b>，在「自由装饰」区换目的地主题、选 12 只小动物搭子、换心情、贴贴纸</p>
+    <p><b>② 随时点</b>你的吉祥物：单击摸摸头、双击转圈圈、长按抱起来，它都会回应你</p>
+    <p><b>③ 旅程结束</b>，在「🎓 结案」页一键生成并直接下载结案 PDF</p>
+    <button class="btn big" id="guideStart">🎨 开始装饰我的途途</button>
+    <div class="dim" style="margin-top:10px;">小提示：若按钮无响应，请点击链接在系统浏览器中打开（部分内嵌预览面板会限制交互与下载）</div>
+  </div>
+</div>
+
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="vendor/html2canvas.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
